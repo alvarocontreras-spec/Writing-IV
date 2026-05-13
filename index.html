@@ -1,320 +1,122 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WRITING III - Physical Descriptions A2</title>
+    <title>My Daily Routine - 5° Básico</title>
     <style>
-        :root {
-            --oxford-blue: #002147;
-            --oxford-gold: #F39200;
-            --soft-bg: #f4f7f9;
-            --success: #10b981;
-            --error: #ef4444;
-            --wordbank-bg: #eef2ff;
-            --review-light: #fffcf0;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--soft-bg);
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-        }
-
-        .container { max-width: 950px; width: 100%; }
-
-        .card {
-            background: white;
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-            border-top: 8px solid var(--oxford-blue);
-        }
-
-        .header-logo {
-            font-weight: bold;
-            color: var(--oxford-blue);
-            font-size: 1.8rem;
-            margin-bottom: 20px;
-            text-align: center;
-            border-bottom: 2px solid #eee;
-            padding-bottom: 10px;
-        }
-
-        .student-inputs { display: flex; gap: 15px; margin-bottom: 20px; }
-
-        select {
-            flex: 1; padding: 12px; border-radius: 10px;
-            border: 2px solid #e2e8f0; font-size: 1rem; outline: none;
-        }
-
-        /* Word Bank */
-        .word-bank {
-            background: var(--wordbank-bg);
-            border: 2px dashed var(--oxford-blue);
-            border-radius: 15px;
-            padding: 20px;
-            margin-bottom: 30px;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-        }
-
-        .word-category h4 { margin: 0 0 5px 0; color: var(--oxford-blue); font-size: 0.9rem; text-transform: uppercase; }
-        .word-list { font-size: 0.85rem; color: #475569; line-height: 1.4; }
-        .highlight-word { color: #2563eb; font-weight: bold; }
-
-        /* Tareas */
-        .task-section {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 30px;
-        }
-
-        .task-card {
-            background: #f8fafc; padding: 20px; border-radius: 15px;
-            border: 1px solid #e2e8f0;
-        }
-
-        .image-container img {
-            width: 100%; height: 350px; object-fit: cover;
-            border-radius: 12px; border: 4px solid var(--oxford-gold);
-            margin-bottom: 10px;
-            background-color: #eee;
-        }
-
-        textarea {
-            width: 100%; height: 160px; padding: 12px;
-            border: 2px solid #e2e8f0; border-radius: 10px;
-            font-size: 1rem; resize: none; box-sizing: border-box;
-            font-family: inherit; outline: none;
-        }
-
-        .live-counter {
-            font-size: 0.85rem;
-            font-weight: bold;
-            text-align: right;
-            margin-top: 5px;
-            color: var(--error);
-        }
-        .live-counter.goal-met { color: var(--success); }
-
-        button {
-            padding: 15px; border-radius: 12px; border: none;
-            font-weight: bold; font-size: 1.1rem; cursor: pointer; width: 100%;
-            transition: 0.3s;
-        }
-
-        .btn-review { background: var(--oxford-gold); color: white; }
-        .btn-send { background: var(--success); color: white; margin-top: 15px; }
-        .btn-edit { background: #eee; color: #555; width: auto; margin-right: 10px; }
-
-        #reviewScreen, #finalMessage, #alreadySentMessage { display: none; }
-
-        .review-box {
-            background: var(--review-light); padding: 20px; border-radius: 15px;
-            border-left: 6px solid var(--oxford-gold); margin-bottom: 20px;
-        }
-
-        .feedback-guide {
-            background: #eef2ff; padding: 15px; border-radius: 10px;
-            margin-bottom: 20px; font-size: 0.9rem; border: 1px solid #d1dbff;
-        }
-
-        .review-text {
-            background: white; padding: 15px; border-radius: 8px;
-            border: 1px solid #e2e8f0; margin: 10px 0 5px 0;
-            white-space: pre-wrap; font-style: italic; color: #333;
-        }
-
-        @media (max-width: 750px) {
-            .task-section { grid-template-columns: 1fr; }
-            .student-inputs { flex-direction: column; }
-        }
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; background-color: #f4f4f4; }
+        header { background: #2c3e50; color: #fff; padding: 20px; text-align: center; border-radius: 8px; margin-bottom: 20px; }
+        .section { background: #fff; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        h2 { color: #2980b9; border-bottom: 2px solid #2980b9; padding-bottom: 10px; }
+        .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
+        .vocab-item { background: #e8f6f3; padding: 10px; border-radius: 5px; border-left: 5px solid #1abc9c; }
+        .vocab-item span { display: block; font-size: 0.8em; color: #666; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #2980b9; color: white; }
+        .example { background: #fdf2e9; padding: 15px; border-left: 5px solid #e67e22; font-style: italic; }
+        .checklist { list-style: none; padding: 0; }
+        .checklist li::before { content: "☑ "; color: #27ae60; font-weight: bold; }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <div class="card" id="alreadySentMessage" style="text-align: center;">
-        <div style="font-size: 5rem;">🚫</div>
-        <h1 style="color: var(--oxford-blue);">Task Already Sent</h1>
-        <p>You have already submitted this assignment. You cannot send it again.</p>
-    </div>
+<header>
+    <h1>My Daily Routine</h1>
+    <p>Colegio San Ignacio English Department - 5° Básico</p>
+    <p>Present Simple Writing & Speaking</p>
+</header>
 
-    <div class="card" id="writingScreen">
-        <div class="header-logo">WRITING III: PHYSICAL DESCRIPTIONS</div>
-
-        <div class="student-inputs">
-            <select id="sClass" onchange="updateStudentList()">
-                <option value="">-- Select Class --</option>
-                <option value="5thA">5th A</option>
-                <option value="5thB">5th B</option>
-                <option value="5thC">5th C</option>
-            </select>
-            <select id="sName" disabled>
-                <option value="">-- Select Name --</option>
-            </select>
-        </div>
-
-        <div class="word-bank">
-            <div class="word-category">
-                <h4>🔗 Connectors</h4>
-                <div class="word-list">
-                    <span class="highlight-word">And, but, also.</span><br>
-                    <span class="highlight-word">In this picture...</span><br>
-                    <span class="highlight-word">He/She is wearing...</span>
-                </div>
-            </div>
-            <div class="word-category">
-                <h4>💇‍♂️ Hair & Eyes</h4>
-                <div class="word-list">Short, long, curly, wavy, dark, blonde, blue, green.</div>
-            </div>
-            <div class="word-category">
-                <h4>✨ Features</h4>
-                <div class="word-list">Mustache, glasses, headband, denim jacket, smiling, happy.</div>
-            </div>
-            <div class="word-category">
-                <h4>📏 Body</h4>
-                <div class="word-list">Strong, tall, slim, short, muscles, young.</div>
-            </div>
-        </div>
-
-        <div class="task-section">
-            <div class="task-card">
-                <h3 style="text-align: center; color: var(--oxford-blue);">Task 1: Describe Him</h3>
-                <div class="image-container">
-                    <img src="https://raw.githubusercontent.com/alvarocontreras-spec/5-grade-2026-writingIII/cb2eca81d86d48c036a0f2d0258d2aa051c43896/describir-hombre-en-ingles.webp" alt="Man with mustache">
-                </div>
-                <textarea id="textMan" oninput="updateLiveCount('textMan', 'liveMan')" placeholder="Example: In this picture..."></textarea>
-                <div id="liveMan" class="live-counter">Words: 0 / 25</div>
-            </div>
-
-            <div class="task-card">
-                <h3 style="text-align: center; color: var(--oxford-blue);">Task 2: Describe Her</h3>
-                <div class="image-container">
-                    <img src="https://raw.githubusercontent.com/alvarocontreras-spec/5-grade-2026-writingIII/cb2eca81d86d48c036a0f2d0258d2aa051c43896/61b74b7b5f66bf311c9250ac_happy-young-woman-on-a-yellow-background-SBI-317641691_1_l8qfut.jpeg" alt="Woman with yellow glasses">
-                </div>
-                <textarea id="textWoman" oninput="updateLiveCount('textWoman', 'liveWoman')" placeholder="Example: This is a young woman..."></textarea>
-                <div id="liveWoman" class="live-counter">Words: 0 / 25</div>
-            </div>
-        </div>
-
-        <button class="btn-review" onclick="showReview()">🔍 Review My Work</button>
-    </div>
-
-    <div class="card" id="reviewScreen">
-        <div class="header-logo">CHECK YOUR WORK</div>
-        <div class="review-box">
-            <strong>Student:</strong> <span id="revName"></span> | <strong>Class:</strong> <span id="revClass"></span>
-        </div>
-
-        <div class="feedback-guide">
-            <h4 style="margin-top:0; color: var(--oxford-blue);">📝 A2 Self-Check:</h4>
-            <ul style="margin-bottom:0;">
-                <li>Did you use <strong>connectors</strong> (and, but, also)?</li>
-                <li>Is your text clear and easy to read?</li>
-            </ul>
-        </div>
-
-        <p><strong>Description 1 (Him):</strong></p>
-        <div class="review-text" id="revMan"></div>
-
-        <p><strong>Description 2 (Her):</strong></p>
-        <div class="review-text" id="revWoman"></div>
-
-        <div style="text-align: center; margin-top: 20px;">
-            <button class="btn-edit" onclick="goBackAndEdit()">✏️ Edit</button>
-            <button class="btn-send" id="sendBtn" onclick="sendTask()">🚀 Send to Teacher</button>
-        </div>
-    </div>
-
-    <div class="card" id="finalMessage" style="text-align: center;">
-        <div style="font-size: 5rem; color: var(--success);">✔</div>
-        <h1 style="color: var(--oxford-blue);">EXCELLENT WORK!</h1>
-        <p>Your writing task has been successfully sent.</p>
-        <p style="color: #666; font-size: 0.9rem;">Task completed for 2026.</p>
+<div class="section">
+    <h2>1. Vocabulary Bank</h2>
+    <p>Use these words and phrases in your writing:</p>
+    <div class="vocab-grid">
+        <div class="vocab-item"><strong>wake up</strong> <span>despertar</span></div>
+        <div class="vocab-item"><strong>get dressed</strong> <span>vestirse</span></div>
+        <div class="vocab-item"><strong>have breakfast</strong> <span>desayunar</span></div>
+        <div class="vocab-item"><strong>go to school</strong> <span>ir al colegio</span></div>
+        <div class="vocab-item"><strong>study / do homework</strong> <span>estudiar / hacer tareas</span></div>
+        <div class="vocab-item"><strong>have lunch</strong> <span>almorzar</span></div>
+        <div class="vocab-item"><strong>play / do sport</strong> <span>jugar / hacer deporte</span></div>
+        <div class="vocab-item"><strong>have dinner</strong> <span>cenar</span></div>
+        <div class="vocab-item"><strong>go to bed</strong> <span>irse a dormir</span></div>
+        <div class="vocab-item"><strong>brush my teeth</strong> <span>cepillar los dientes</span></div>
+        <div class="vocab-item"><strong>usually / always</strong> <span>normalmente / siempre</span></div>
+        <div class="vocab-item"><strong>morning / evening</strong> <span>mañana / tarde</span></div>
     </div>
 </div>
 
-<script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzC5NzVTjG_FcrtrTzf1zYkkA204-SIT6-pXf2hT_GY4rdk-6AOz2yD7JmQo7UjZeQ8/exec";
+<div class="section">
+    <h2>2. Writing Task (25 pts)</h2>
+    <p>Write 8-10 sentences describing your daily routine from morning to night in <strong>Present Simple</strong>.</p>
+    <div class="example">
+        <strong>Examples:</strong><br>
+        I wake up at 7 o'clock every day. I usually have breakfast with my family. After school, I do my homework.
+    </div>
+    <h3>Sentence Starters:</h3>
+    <ul>
+        <li>I wake up at...</li>
+        <li>In the morning, I...</li>
+        <li>At school, I...</li>
+        <li>After school, I...</li>
+        <li>In the evening, I...</li>
+        <li>I go to bed at...</li>
+    </ul>
+</div>
 
-    window.onload = function() {
-        if (localStorage.getItem("writing_submitted_2026") === "true") {
-            document.getElementById('writingScreen').style.display = 'none';
-            document.getElementById('alreadySentMessage').style.display = 'block';
-        }
-    };
+<div class="section">
+    <h2>3. Speaking Task (25 pts)</h2>
+    <p>Present your routine to a partner or the class (1-2 min). Try to speak from memory!</p>
+    <h3>Follow-up Questions:</h3>
+    <ol>
+        <li>Tell us about your morning routine. What time do you wake up?</li>
+        <li>What do you do after school? (Sports, study, TV?)</li>
+        <li>What is your favourite part of the day? Why? (Use: <em>"My favourite part is... because..."</em>)</li>
+    </ol>
+    <ul class="checklist">
+        <li>Speak clearly and at a normal pace</li>
+        <li>Include time expressions</li>
+        <li>Use I + verb</li>
+        <li>Make eye contact</li>
+    </ul>
+</div>
 
-    function updateLiveCount(textId, counterId) {
-        const text = document.getElementById(textId).value.trim();
-        const counter = document.getElementById(counterId);
-        const words = text === "" ? 0 : text.split(/\s+/).length;
-        counter.textContent = `Words: ${words} / 25`;
-        if(words >= 25) { counter.classList.add('goal-met'); } 
-        else { counter.classList.remove('goal-met'); }
-    }
+<div class="section">
+    <h2>4. Assessment Rubric</h2>
+    <table>
+        <tr>
+            <th>Criteria</th>
+            <th>Excellent (5 pts)</th>
+            <th>Good (3-4 pts)</th>
+            <th>Developing (1-2 pts)</th>
+        </tr>
+        <tr>
+            <td>Present Simple / Grammar</td>
+            <td>No errors</td>
+            <td>1-2 errors</td>
+            <td>3+ errors</td>
+        </tr>
+        <tr>
+            <td>Vocabulary Variety</td>
+            <td>6+ different verbs</td>
+            <td>4-5 verbs</td>
+            <td>1-3 verbs</td>
+        </tr>
+        <tr>
+            <td>Length (Writing)</td>
+            <td>8-10 sentences</td>
+            <td>6-7 sentences</td>
+            <td>Under 6 sentences</td>
+        </tr>
+        <tr>
+            <td>Speaking / Fluency</td>
+            <td>Clear & natural</td>
+            <td>Mostly clear</td>
+            <td>Hard to follow</td>
+        </tr>
+    </table>
+</div>
 
-    const students = {
-        "5thA": ["ARANEDA SEPÚLVEDA MATÍAS SANTIAGO", "AYALA OLIVARES MÁXIMO ALONSO", "CAMPUSANO PÉREZ ISIDORA MONTSERRAT", "CANESSA VEGA BERNARDO FRANCISCO", "CARRASCO RAMÍREZ JAVIERA PAZ", "CHAMORRO SAN MARTÍN SEBASTIÁN FRANCISCO", "CORREA LEAL SANTIAGO LEÓN", "CUKIC LUENGO BRUNO EDUARDO", "ESPINOZA OLIVARES LUCAS ALEJANDRO", "FERNÁNDEZ ESCOBAR MARTÍN FELIPE", "FERNÁNDEZ RODRIGUEZ FERNANDA NICOLE", "GARNIER VELÁSQUEZ MAXIMILIANO LORENZO", "GARZON MACUER AMANDA SOFÍA", "GONZÁLEZ ARRIAGADA SOFÍA ISIDORA", "IBARRA BARRAZA DOMINGA PAZ", "JARAMILLO CANALES JULIETA ANTONIA", "JIMÉNEZ MONSALVES FERNANDA PAZ", "MACUADA GONZÁLEZ TOMÁS ALONSO", "MEZA MISTO FRANCISCA IGNACIA", "MUÑOZ OLIVOS SOFÍA ANTONIA", "NECULQUEO MURA JAVIER MATIAS", "OSORIO MUÑOZ LUCIANO", "PARRA ALIAGA AGUSTÍN CLEMENTE LEÓN", "RIQUELME CONTRERAS JULIETA ISADORA", "SALINAS SAAVEDRA EMILIANO IGNACIO", "SÁNCHEZ MORAGA NICOLÁS ARTURO", "SEISDEDOS CARVAJAL ANGELA GUADALUPE", "SEREY VALDES RENATO CLEMENTE", "SEYMOUR REYES TRINIDAD EMILIA", "VALLEJOS NAVARRO JOSEFA AGUSTINA", "VELOSO MUÑOZ ISABELLA AMARAL", "VERGARA FUENZALIDA JOAQUÍN IGNACIO", "VERGARA MARÍN DAMIÁN ALONSO", "VINES ZÚÑIGA DAMIÁN ALBERTO", "ZURITA BUSTOS ANTONIA INÉS"],
-        "5thB": ["ACUÑA ALARCÓN DOMINGO", "AGUILAR MENARES VALENTÍN IGNACIO", "ALLENDE GARAY ALFONSO ERNESTO", "ARA CAMPUSANO VALENTINA ANTONIA", "ARAYA ESCALONA JOSE MANUEL", "ÁVILA RAMÍREZ AMANDA", "BOBADILLA PONCE VICENTE IGNACIO", "CASTILLO CARVAJAL TRINIDAD PAZ", "CONTRERAS RAMOS AMANDA BELÉN", "DÍAZ CORTÉS NICOLÁS IGNACIO", "DURÁN FREZ FLORENCIA CATALINA", "FARÍAS VALENZUELA REBECCA ESPERANZA", "GARRIDO DONOSO AMANDA", "GÓMEZ BURGOS ROSARIO BELÉN", "GONZÁLEZ ESPINOZA ARANTZA MICAELA", "HOLZMANN CÁRCAMO ANTONIA IGNACIA", "LAZO DÍAZ RENATA ANDREA", "LÓPEZ OJEDA AGUSTÍN SANTIAGO", "MENESES MADARIAGA GASPAR BAUTISTA", "MORAGA MARTINEZ VICTORIA ESPERANZA", "MOSQUEIRA VALDIVIA CAMILO ANDRÉS", "ORMEÑO LACHR PEDRO JOAQUIN", "OSORNO ARRIAGADA AMANDA MARIANNE", "PARRA PIMENTEL CONSUELO EMILIA", "REYES MARCHANT EMILIANO BAUTISTA", "RIVERA SAAVEDRA DIEGO ANDRÉS", "ROMÁN PEÑA GUSTAVO EMILIO", "RUIZ GARCÍA SANTIAGO ALONSO", "RUZ REYES MATÍAS ALEJANDRO", "SARRIA ASTUDILLO EVA MAGDALENA", "TRUJILLO BURGOS SANTIAGO ALONSO", "URQUEJO CHACANO RAFAELA", "VALENZUELA GONZÁLEZ JOSÉ MIGUEL", "VÁSQUEZ TAPIA SOFÍA ANTONIA", "VILLANUEVA SIMON GASPAR ALBERTO", "ZAMORA TORRES FACUNDO AGUSTÍN"],
-        "5thC": ["ABURTO FUENTEALBA IGNACIO ANDRÉS", "ÁGUILA MOSCOSO LÍA ISABELLA", "ALBORNOZ IBARRA LAURA ALEJANDRA", "ALEGRÍA RAMÍREZ JAVIERA IGNACIA", "APIOLAZA SCACCHI DIEGO ALEJANDRO", "BRANTE CATAFAU RAFAEL BAUTISTA", "BRUNAUD GALLARDO MARIA FERNANDA", "CADIU MELLA MAXIMILIANO IGNACIO", "CANTO MORAGA FELIPE", "CASTILLO MORALES VICENTE SALVADOR", "CASTRO CEPEDA RENATO", "CAVIERES PASMIÑO ROSARIO ISABEL", "CEPEDA PEDREROS CAMILO IGNACIO", "CONTRERAS CÁRDENAS JOSEFA IGNACIA", "CERDA OSSES RAFAEL ORLANDO", "CORTÉS JARA EMMA VALENTINA", "FECCI DUARTE GASPAR OLIVER", "FERNÁNDEZ SALINAS RAFAELA ANHAIS", "GARCÍA ANDRADE MAITE CELESTE", "GONZÁLEZ HERNÁNDEZ AGUSTINA PAZ", "GONZÁLEZ YÁÑEZ LUCIANO ALONSO", "HENRÍQUEZ LÓPEZ ANTONIO MIGUEL", "MORALES MORIS BERNARDO LEON", "MUÑOZ LEÓN MATILDE IGNACIA", "PAVEZ KNUST PEDRO ENRIQUE", "PIZARRO PAREDES ALONSO GABRIEL", "QUINTEROS MONDIGLIO LEONOR IGNACIA", "QUIROZ PÉREZ RAMIRO AGUSTÍN", "REYES BICHARA FRANCO FARID", "REYES CAÑAS JOAQUÍN ALEJANDRO", "RIQUELME ZÚÑIGA ISIDORA PAZ", "SALAZAR BELMAR AGUSTÍN ALONSO", "SANTOS ALVAREZ MIA SOPHIA", "TOBAR GONZÁLEZ FLORENCIA AYLIN", "VALENZUELA GONZÁLEZ GABRIEL IGNACIO", "VALLE FUENTES ELISA"]
-    };
-
-    function updateStudentList() {
-        const classSelect = document.getElementById('sClass');
-        const nameSelect = document.getElementById('sName');
-        const selectedClass = classSelect.value;
-        nameSelect.innerHTML = '<option value="">-- Select Name --</option>';
-        if (selectedClass) {
-            students[selectedClass].forEach(name => {
-                const opt = document.createElement('option');
-                opt.value = name; opt.textContent = name;
-                nameSelect.appendChild(opt);
-            });
-            nameSelect.disabled = false;
-        } else { nameSelect.disabled = true; }
-    }
-
-    function showReview() {
-        const name = document.getElementById('sName').value;
-        const textMan = document.getElementById('textMan').value.trim();
-        const textWoman = document.getElementById('textWoman').value.trim();
-        if(!name || textMan.split(/\s+/).length < 5 || textWoman.split(/\s+/).length < 5) {
-            return alert("Your descriptions are too short. Please write more!");
-        }
-        document.getElementById('revName').textContent = name;
-        document.getElementById('revClass').textContent = document.getElementById('sClass').value;
-        document.getElementById('revMan').textContent = textMan;
-        document.getElementById('revWoman').textContent = textWoman;
-        document.getElementById('writingScreen').style.display = 'none';
-        document.getElementById('reviewScreen').style.display = 'block';
-        window.scrollTo(0,0);
-    }
-
-    function goBackAndEdit() {
-        document.getElementById('writingScreen').style.display = 'block';
-        document.getElementById('reviewScreen').style.display = 'none';
-    }
-
-    async function sendTask() {
-        const btn = document.getElementById('sendBtn');
-        btn.disabled = true; btn.textContent = "⌛ Sending...";
-        const payload = {
-            filename: `WRITING3_${document.getElementById('sClass').value}_${document.getElementById('sName').value.replace(/ /g,"_")}.txt`,
-            content: `STUDENT: ${document.getElementById('sName').value}\nCLASS: ${document.getElementById('sClass').value}\n\n[MAN]: ${document.getElementById('textMan').value}\n\n[WOMAN]: ${document.getElementById('textWoman').value}`
-        };
-        try {
-            await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body: JSON.stringify(payload) });
-            localStorage.setItem("writing_submitted_2026", "true");
-            document.getElementById('reviewScreen').style.display = 'none';
-            document.getElementById('finalMessage').style.display = 'block';
-        } catch (e) { 
-            alert("Error sending. Check connection."); btn.disabled = false; btn.textContent = "🚀 Send to Teacher";
-        }
-    }
-</script>
 </body>
 </html>
