@@ -107,11 +107,10 @@
         }
 
         .btn-review { background: var(--oxford-gold); color: white; }
-        .btn-send { background: var(--success); color: white; margin-top: 15px; }
         .btn-edit { background: #eee; color: #555; width: auto; margin-right: 10px; }
-        .btn-download { background: #64748b; color: white; width: auto; margin-right: 10px; }
+        .btn-download { background: var(--success); color: white; width: auto; }
 
-        #reviewScreen, #finalMessage, #alreadySentMessage { display: none; }
+        #reviewScreen, #finalMessage { display: none; }
 
         .review-box {
             background: var(--review-light); padding: 20px; border-radius: 15px;
@@ -129,7 +128,6 @@
             white-space: pre-wrap; font-style: italic; color: #333;
         }
 
-        /* Contenedor de acciones centrado */
         .action-buttons {
             display: flex;
             justify-content: center;
@@ -148,12 +146,6 @@
 <body>
 
 <div class="container">
-    <div class="card" id="alreadySentMessage" style="text-align: center;">
-        <div style="font-size: 5rem;">🚫</div>
-        <h1 style="color: var(--oxford-blue);">Task Already Sent</h1>
-        <p>You have already submitted this assignment. You cannot send it again.</p>
-    </div>
-
     <div class="card" id="writingScreen">
         <div class="header-logo">WRITING IV: SPORTS & COMPARATIVES</div>
 
@@ -210,7 +202,7 @@
                     <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?q=80&w=800&auto=format&fit=crop" alt="Basketball vs Tennis comparison">
                 </div>
                 <textarea id="textTask1" oninput="updateLiveCount('textTask1', 'liveTask1')" placeholder="Example: In my opinion, basketball is faster than tennis. Basketball players are taller than tennis players, but tennis is..."></textarea>
-                <div id="liveTask1" class="live-counter">Words: 0 / 25</div>
+                <div id="liveTask1" class="live-counter">Words: 0 / 20</div>
             </div>
 
             <div class="task-card">
@@ -219,7 +211,7 @@
                     <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?q=80&w=800&auto=format&fit=crop" alt="Sports Champions Podium">
                 </div>
                 <textarea id="textTask2" oninput="updateLiveCount('textTask2', 'liveTask2')" placeholder="Example: Football is the most popular sport in the world. I think running is the healthiest sport and Messi is the best player..."></textarea>
-                <div id="liveTask2" class="live-counter">Words: 0 / 25</div>
+                <div id="liveTask2" class="live-counter">Words: 0 / 20</div>
             </div>
         </div>
 
@@ -250,34 +242,24 @@
         <div class="action-buttons">
             <button class="btn-edit" onclick="goBackAndEdit()">✏️ Edit</button>
             <button class="btn-download" onclick="downloadBackup()">💾 Download TXT</button>
-            <button class="btn-send" id="sendBtn" onclick="sendTask()">🚀 Send to Teacher</button>
         </div>
     </div>
 
     <div class="card" id="finalMessage" style="text-align: center;">
         <div style="font-size: 5rem; color: var(--success);">✔</div>
         <h1 style="color: var(--oxford-blue);">EXCELLENT WORK!</h1>
-        <p>Your writing task about sports has been successfully sent.</p>
+        <p>Your writing task file has been successfully downloaded.</p>
         <p style="color: #666; font-size: 0.9rem;">Task completed for 2026.</p>
     </div>
 </div>
 
 <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzC5NzVTjG_FcrtrTzf1zYkkA204-SIT6-pXf2hT_GY4rdk-6AOz2yD7JmQo7UjZeQ8/exec";
-
-    window.onload = function() {
-        if (localStorage.getItem("writing_sports_submitted_2026") === "true") {
-            document.getElementById('writingScreen').style.display = 'none';
-            document.getElementById('alreadySentMessage').style.display = 'block';
-        }
-    };
-
     function updateLiveCount(textId, counterId) {
         const text = document.getElementById(textId).value.trim();
         const counter = document.getElementById(counterId);
         const words = text === "" ? 0 : text.split(/\s+/).length;
-        counter.textContent = `Words: ${words} / 25`;
-        if(words >= 25) { counter.classList.add('goal-met'); } 
+        counter.textContent = `Words: ${words} / 20`;
+        if(words >= 20) { counter.classList.add('goal-met'); } 
         else { counter.classList.remove('goal-met'); }
     }
 
@@ -310,8 +292,8 @@
         const wordsTask1 = textTask1 === "" ? 0 : textTask1.split(/\s+/).length;
         const wordsTask2 = textTask2 === "" ? 0 : textTask2.split(/\s+/).length;
 
-        if(!name || wordsTask1 < 5 || wordsTask2 < 5) {
-            return alert("Your descriptions are too short or student name is missing. Please review!");
+        if(!name || wordsTask1 < 20 || wordsTask2 < 20) {
+            return alert("Your texts are too short (minimum 20 words each) or student name is missing. Please review!");
         }
         document.getElementById('revName').textContent = name;
         document.getElementById('revClass').textContent = document.getElementById('sClass').value;
@@ -351,23 +333,10 @@
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
-    }
 
-    async function sendTask() {
-        const btn = document.getElementById('sendBtn');
-        btn.disabled = true; btn.textContent = "⌛ Sending...";
-        const payload = {
-            filename: `WRITING4_SPORTS_${document.getElementById('sClass').value}_${document.getElementById('sName').value.replace(/ /g,"_")}.txt`,
-            content: `STUDENT: ${document.getElementById('sName').value}\nCLASS: ${document.getElementById('sClass').value}\n\n[TASK 1 - COMPARATIVES]: ${document.getElementById('textTask1').value}\n\n[TASK 2 - SUPERLATIVES]: ${document.getElementById('textTask2').value}`
-        };
-        try {
-            await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body: JSON.stringify(payload) });
-            localStorage.setItem("writing_sports_submitted_2026", "true");
-            document.getElementById('reviewScreen').style.display = 'none';
-            document.getElementById('finalMessage').style.display = 'block';
-        } catch (e) { 
-            alert("Error sending. Check connection."); btn.disabled = false; btn.textContent = "🚀 Send to Teacher";
-        }
+        // Muestra la pantalla final tras descargar
+        document.getElementById('reviewScreen').style.display = 'none';
+        document.getElementById('finalMessage').style.display = 'block';
     }
 </script>
 </body>
