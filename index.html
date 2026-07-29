@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WRITING IV - Sports: Comparatives & Superlatives A2</title>
+    <title>SPEAKING IV - Sports: Comparatives & Superlatives A2</title>
     <style>
         :root {
             --oxford-blue: #002147;
@@ -147,7 +147,7 @@
 
 <div class="container">
     <div class="card" id="writingScreen">
-        <div class="header-logo">WRITING IV: SPORTS & COMPARATIVES</div>
+        <div class="header-logo">🗣️ SPEAKING IV: SPORTS & COMPARATIVES</div>
 
         <div class="student-inputs">
             <select id="sClass" onchange="updateStudentList()">
@@ -161,94 +161,98 @@
             </select>
         </div>
 
+        <!-- Word Bank adaptado a Speaking -->
         <div class="word-bank">
             <div class="word-category">
-                <h4>🔗 Structures</h4>
+                <h4>🎙️ Speaking Starters</h4>
                 <div class="word-list">
-                    <span class="highlight-word">...than...</span><br>
-                    <span class="highlight-word">the most...</span><br>
+                    <span class="highlight-word">Hello! Today I will speak about...</span><br>
                     <span class="highlight-word">In my opinion...</span><br>
-                    <span class="highlight-word">I think that...</span>
+                    <span class="highlight-word">I think that...</span><br>
+                    <span class="highlight-word">For example...</span>
                 </div>
             </div>
             <div class="word-category">
-                <h4>⚽ Sports</h4>
-                <div class="word-list">Football, Basketball, Tennis, Swimming, Running, Cycling, Volleyball.</div>
+                <h4>⚽ Sports Vocabulary</h4>
+                <div class="word-list">Football, Basketball, Swimming, Tennis, Running, Volleyball, Cycling.</div>
             </div>
             <div class="word-category">
-                <h4>⚡ Short Adjectives</h4>
+                <h4>⚡ Comparatives (VS)</h4>
                 <div class="word-list">
-                    Fast &rarr; <span class="highlight-word">faster / fastest</span><br>
-                    Tall &rarr; <span class="highlight-word">taller / tallest</span><br>
-                    Easy &rarr; <span class="highlight-word">easier / easiest</span><br>
-                    Strong &rarr; <span class="highlight-word">stronger / strongest</span>
+                    <span class="highlight-word">faster than</span><br>
+                    <span class="highlight-word">more exciting than</span><br>
+                    <span class="highlight-word">easier than</span><br>
+                    <span class="highlight-word">better than</span>
                 </div>
             </div>
             <div class="word-category">
-                <h4>🌟 Long & Irregular</h4>
+                <h4>🌟 Superlatives (Top)</h4>
                 <div class="word-list">
-                    Exciting &rarr; <span class="highlight-word">more exciting</span><br>
-                    Popular &rarr; <span class="highlight-word">more popular</span><br>
-                    Good &rarr; <span class="highlight-word">better / the best</span><br>
-                    Bad &rarr; <span class="highlight-word">worse / the worst</span>
+                    <span class="highlight-word">the fastest</span><br>
+                    <span class="highlight-word">the most popular</span><br>
+                    <span class="highlight-word">the best player</span><br>
+                    <span class="highlight-word">the most dangerous</span>
                 </div>
             </div>
         </div>
 
         <div class="task-section">
             <div class="task-card">
-                <h3 style="text-align: center; color: var(--oxford-blue);">Task 1: Compare Two Sports</h3>
+                <h3 style="text-align: center; color: var(--oxford-blue);">Task 1: Oral Comparison</h3>
+                <p style="font-size: 0.85rem; color: #555; text-align: center;">Prepare your script to compare 2 sports out loud using comparatives.</p>
                 <div class="image-container">
                     <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?q=80&w=800&auto=format&fit=crop" alt="Basketball vs Tennis comparison">
                 </div>
-                <textarea id="textTask1" oninput="updateLiveCount('textTask1', 'liveTask1')" placeholder="Example: In my opinion, basketball is faster than tennis. Basketball players are taller than tennis players, but tennis is..."></textarea>
+                <textarea id="textTask1" oninput="updateLiveCount('textTask1', 'liveTask1')" placeholder="Example: Hello teacher! In my speech I compare basketball and tennis. Basketball is faster than tennis, but tennis is more difficult than..."></textarea>
                 <div id="liveTask1" class="live-counter">Words: 0 / 20</div>
             </div>
 
             <div class="task-card">
-                <h3 style="text-align: center; color: var(--oxford-blue);">Task 2: Sports Superlatives</h3>
+                <h3 style="text-align: center; color: var(--oxford-blue);">Task 2: Oral Superlatives Presentation</h3>
+                <p style="font-size: 0.85rem; color: #555; text-align: center;">Prepare your script to present the "best/most popular" sports using superlatives.</p>
                 <div class="image-container">
                     <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?q=80&w=800&auto=format&fit=crop" alt="Sports Champions Podium">
                 </div>
-                <textarea id="textTask2" oninput="updateLiveCount('textTask2', 'liveTask2')" placeholder="Example: Football is the most popular sport in the world. I think running is the healthiest sport and Messi is the best player..."></textarea>
+                <textarea id="textTask2" oninput="updateLiveCount('textTask2', 'liveTask2')" placeholder="Example: Hello! In my opinion, football is the most popular sport in the world. I also think running is the healthiest sport because..."></textarea>
                 <div id="liveTask2" class="live-counter">Words: 0 / 20</div>
             </div>
         </div>
 
-        <button class="btn-review" onclick="showReview()">🔍 Review My Work</button>
+        <button class="btn-review" onclick="showReview()">🔍 Review My Speaking Notes</button>
     </div>
 
     <div class="card" id="reviewScreen">
-        <div class="header-logo">CHECK YOUR WORK</div>
+        <div class="header-logo">CHECK & PRACTICE YOUR SPEECH</div>
         <div class="review-box">
             <strong>Student:</strong> <span id="revName"></span> | <strong>Class:</strong> <span id="revClass"></span>
         </div>
 
         <div class="feedback-guide">
-            <h4 style="margin-top:0; color: var(--oxford-blue);">📝 A2 Self-Check:</h4>
+            <h4 style="margin-top:0; color: var(--oxford-blue);">🗣️ A2 Speaking Self-Check:</h4>
             <ul style="margin-bottom:0;">
-                <li>Did you use <strong>comparative adjectives</strong> ending in <em>-er + than</em> or <em>more + adj + than</em>?</li>
-                <li>Did you use <strong>superlative adjectives</strong> with <em>the -est</em> or <em>the most + adj</em>?</li>
-                <li>Did you check irregulars (e.g., <em>good &rarr; better &rarr; the best</em>)?</li>
+                <li>Did you practice <strong>reading your script out loud</strong> with clear pronunciation?</li>
+                <li>Did you pronounce the <strong>-er ending</strong> in comparatives (e.g., <em>fast-er than</em>)?</li>
+                <li>Did you pronounce <strong>"the most"</strong> and <strong>"the -est"</strong> clearly in superlatives?</li>
             </ul>
         </div>
 
-        <p><strong>Task 1 (Comparing Sports):</strong></p>
+        <p><strong>Speaking Script 1 (Oral Comparison):</strong></p>
         <div class="review-text" id="revTask1"></div>
 
-        <p><strong>Task 2 (Sports Superlatives):</strong></p>
+        <p><strong>Speaking Script 2 (Oral Presentation):</strong></p>
         <div class="review-text" id="revTask2"></div>
 
         <div class="action-buttons">
-            <button class="btn-edit" onclick="goBackAndEdit()">✏️ Edit</button>
-            <button class="btn-download" onclick="downloadBackup()">💾 Download TXT</button>
+            <button class="btn-edit" onclick="goBackAndEdit()">✏️ Edit Script</button>
+            <button class="btn-download" onclick="downloadBackup()">💾 Download TXT Script</button>
         </div>
     </div>
 
     <div class="card" id="finalMessage" style="text-align: center;">
-        <div style="font-size: 5rem; color: var(--success);">✔</div>
-        <h1 style="color: var(--oxford-blue);">EXCELLENT WORK!</h1>
-        <p>Your writing task file has been successfully downloaded.</p>
+        <div style="font-size: 5rem; color: var(--success);">🎙️</div>
+        <h1 style="color: var(--oxford-blue);">EXCELLENT SPEAKING PREPARATION!</h1>
+        <p>Your speaking script file has been successfully downloaded.</p>
+        <p style="color: #555; font-weight: bold;">Now you are ready to present your speech to the teacher!</p>
         <p style="color: #666; font-size: 0.9rem;">Task completed for 2026.</p>
     </div>
 </div>
@@ -293,7 +297,7 @@
         const wordsTask2 = textTask2 === "" ? 0 : textTask2.split(/\s+/).length;
 
         if(!name || wordsTask1 < 20 || wordsTask2 < 20) {
-            return alert("Your texts are too short (minimum 20 words each) or student name is missing. Please review!");
+            return alert("Your speaking notes are too short (minimum 20 words each) or student name is missing. Please review!");
         }
         document.getElementById('revName').textContent = name;
         document.getElementById('revClass').textContent = document.getElementById('sClass').value;
@@ -320,9 +324,9 @@
         }
 
         const sanitizedName = sName.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ /g, "_");
-        const filename = `WRITING4_SPORTS_${sClass}_${sanitizedName}.txt`;
+        const filename = `SPEAKING4_SPORTS_${sClass}_${sanitizedName}.txt`;
         
-        const content = `STUDENT: ${sName}\nCLASS: ${sClass}\n\n[TASK 1 - COMPARATIVES]:\n${textTask1}\n\n[TASK 2 - SUPERLATIVES]:\n${textTask2}`;
+        const content = `STUDENT: ${sName}\nCLASS: ${sClass}\nTASK TYPE: SPEAKING SCRIPT\n\n[TASK 1 - ORAL COMPARISON]:\n${textTask1}\n\n[TASK 2 - ORAL SUPERLATIVES]:\n${textTask2}`;
 
         const blob = new Blob(["\ufeff" + content], { type: "text/plain;charset=utf-8" });
         const link = document.createElement("a");
@@ -334,7 +338,6 @@
         link.click();
         document.body.removeChild(link);
 
-        // Muestra la pantalla final tras descargar
         document.getElementById('reviewScreen').style.display = 'none';
         document.getElementById('finalMessage').style.display = 'block';
     }
