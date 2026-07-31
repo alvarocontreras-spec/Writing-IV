@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WRITING IV - Sports: Comparatives & Superlatives A2</title>
+    <title>WRITING IV - Comparing Sports (A2)</title>
     <style>
         :root {
             --oxford-blue: #002147;
@@ -24,7 +24,7 @@
             justify-content: center;
         }
 
-        .container { max-width: 950px; width: 100%; }
+        .container { max-width: 800px; width: 100%; }
 
         .card {
             background: white;
@@ -52,21 +52,22 @@
             background-color: white;
         }
 
-        /* Selector de deportes para Tarea 1 */
+        /* Selector de deportes */
         .sports-selector {
             display: flex;
             align-items: center;
             gap: 10px;
-            margin-bottom: 15px;
+            margin-bottom: 20px;
             background: #ffffff;
-            padding: 10px;
+            padding: 12px;
             border-radius: 10px;
-            border: 1px solid #cbd5e1;
+            border: 2px solid var(--oxford-gold);
         }
 
         .sports-selector span {
             font-weight: bold;
-            color: var(--oxford-gold);
+            color: var(--oxford-blue);
+            font-size: 1.2rem;
         }
 
         /* Word Bank */
@@ -75,9 +76,9 @@
             border: 2px dashed var(--oxford-blue);
             border-radius: 15px;
             padding: 20px;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
             gap: 15px;
         }
 
@@ -85,25 +86,26 @@
         .word-list { font-size: 0.85rem; color: #475569; line-height: 1.4; }
         .highlight-word { color: #2563eb; font-weight: bold; }
 
-        /* Tareas */
-        .task-section {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 30px;
+        /* Ejemplo Guiado */
+        .example-box {
+            background-color: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-left: 5px solid var(--success);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            color: #166534;
+            line-height: 1.5;
         }
 
         .task-card {
-            background: #f8fafc; padding: 20px; border-radius: 15px;
-            border: 1px solid #e2e8f0;
-        }
-
-        .image-container img {
-            width: 100%; height: 260px; object-fit: cover;
-            border-radius: 12px; border: 4px solid var(--oxford-gold);
-            margin-bottom: 10px;
-            background-color: #eee;
+            background: #f8fafc; padding: 25px; border-radius: 15px;
+            border: 1px solid #e2e8f0; margin-bottom: 25px;
         }
 
         textarea {
-            width: 100%; height: 160px; padding: 12px;
+            width: 100%; height: 180px; padding: 12px;
             border: 2px solid #e2e8f0; border-radius: 10px;
             font-size: 1rem; resize: none; box-sizing: border-box;
             font-family: inherit; outline: none;
@@ -154,8 +156,7 @@
             flex-wrap: wrap;
         }
 
-        @media (max-width: 750px) {
-            .task-section { grid-template-columns: 1fr; }
+        @media (max-width: 600px) {
             .student-inputs { flex-direction: column; }
             .sports-selector { flex-direction: column; }
             .action-buttons button { width: 100%; margin-right: 0; margin-top: 5px; }
@@ -165,8 +166,9 @@
 <body>
 
 <div class="container">
+    <!-- PANTALLA DE ESCRITURA -->
     <div class="card" id="writingScreen">
-        <div class="header-logo">WRITING IV: SPORTS & COMPARATIVES</div>
+        <div class="header-logo">WRITING IV: COMPARING TWO SPORTS</div>
 
         <div class="student-inputs">
             <select id="sClass" onchange="updateStudentList()">
@@ -180,12 +182,12 @@
             </select>
         </div>
 
+        <!-- WORD BANK -->
         <div class="word-bank">
             <div class="word-category">
                 <h4>🔗 Structures</h4>
                 <div class="word-list">
                     <span class="highlight-word">...than...</span><br>
-                    <span class="highlight-word">the most...</span><br>
                     <span class="highlight-word">In my opinion...</span><br>
                     <span class="highlight-word">I think that...</span>
                 </div>
@@ -197,59 +199,54 @@
             <div class="word-category">
                 <h4>⚡ Short Adjectives</h4>
                 <div class="word-list">
-                    Fast &rarr; <span class="highlight-word">faster / fastest</span><br>
-                    Tall &rarr; <span class="highlight-word">taller / tallest</span><br>
-                    Easy &rarr; <span class="highlight-word">easier / easiest</span><br>
-                    Strong &rarr; <span class="highlight-word">stronger / strongest</span>
+                    Fast &rarr; <span class="highlight-word">faster than</span><br>
+                    Tall &rarr; <span class="highlight-word">taller than</span><br>
+                    Easy &rarr; <span class="highlight-word">easier than</span><br>
+                    Strong &rarr; <span class="highlight-word">stronger than</span>
                 </div>
             </div>
             <div class="word-category">
                 <h4>🌟 Long & Irregular</h4>
                 <div class="word-list">
-                    Exciting &rarr; <span class="highlight-word">more exciting</span><br>
-                    Popular &rarr; <span class="highlight-word">more popular</span><br>
-                    Good &rarr; <span class="highlight-word">better / the best</span><br>
-                    Bad &rarr; <span class="highlight-word">worse / the worst</span>
+                    Exciting &rarr; <span class="highlight-word">more exciting than</span><br>
+                    Popular &rarr; <span class="highlight-word">more popular than</span><br>
+                    Good &rarr; <span class="highlight-word">better than</span><br>
+                    Bad &rarr; <span class="highlight-word">worse than</span>
                 </div>
             </div>
         </div>
 
-        <div class="task-section">
-            <div class="task-card">
-                <h3 style="text-align: center; color: var(--oxford-blue);">Task 1: Compare Two Sports</h3>
-                
-                <!-- Selector de dos deportes -->
-                <div class="sports-selector">
-                    <select id="sport1" onchange="updatePlaceholder()">
-                        <option value="">-- Select Sport 1 --</option>
-                    </select>
-                    <span>VS</span>
-                    <select id="sport2" onchange="updatePlaceholder()">
-                        <option value="">-- Select Sport 2 --</option>
-                    </select>
-                </div>
-
-                <div class="image-container">
-                    <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?q=80&w=800&auto=format&fit=crop" alt="Sports comparison">
-                </div>
-                <textarea id="textTask1" oninput="updateLiveCount('textTask1', 'liveTask1')" placeholder="First, select two sports above..."></textarea>
-                <div id="liveTask1" class="live-counter">Words: 0 / 20</div>
+        <!-- TAREA ÚNICA: COMPARAR DOS DEPORTES -->
+        <div class="task-card">
+            <h3 style="text-align: center; color: var(--oxford-blue); margin-top:0;">Compare Two Sports</h3>
+            
+            <!-- Selector de dos deportes -->
+            <label style="font-weight: bold; color: var(--oxford-blue); display: block; margin-bottom: 5px;">1. Choose two sports to compare:</label>
+            <div class="sports-selector">
+                <select id="sport1" onchange="updatePlaceholder()">
+                    <option value="">-- Select Sport 1 --</option>
+                </select>
+                <span>VS</span>
+                <select id="sport2" onchange="updatePlaceholder()">
+                    <option value="">-- Select Sport 2 --</option>
+                </select>
             </div>
 
-            <div class="task-card">
-                <h3 style="text-align: center; color: var(--oxford-blue);">Task 2: Sports Superlatives</h3>
-                <div style="height: 52px;"></div> <!-- Espaciador para alinear con el selector de la Tarea 1 -->
-                <div class="image-container">
-                    <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?q=80&w=800&auto=format&fit=crop" alt="Sports Champions Podium">
-                </div>
-                <textarea id="textTask2" oninput="updateLiveCount('textTask2', 'liveTask2')" placeholder="Example: Football is the most popular sport in the world. I think running is the healthiest sport and Messi is the best player..."></textarea>
-                <div id="liveTask2" class="live-counter">Words: 0 / 20</div>
+            <!-- Ejemplo -->
+            <div class="example-box">
+                💡 <strong>Model Example / Ejemplo de guía:</strong><br>
+                <em>"In my opinion, <strong>Basketball</strong> is faster than <strong>Tennis</strong>. Basketball players are taller than tennis players. I think basketball is more exciting than tennis because it is faster. However, tennis is better than basketball."</em>
             </div>
+
+            <label style="font-weight: bold; color: var(--oxford-blue); display: block; margin-bottom: 5px;">2. Write your comparison (minimum 25 words):</label>
+            <textarea id="textTask1" oninput="updateLiveCount()" placeholder="Select two sports above to start writing..."></textarea>
+            <div id="liveTask1" class="live-counter">Words: 0 / 25</div>
         </div>
 
         <button class="btn-review" onclick="showReview()">🔍 Review My Work</button>
     </div>
 
+    <!-- PANTALLA DE REVISIÓN -->
     <div class="card" id="reviewScreen">
         <div class="header-logo">CHECK YOUR WORK</div>
         <div class="review-box">
@@ -257,19 +254,16 @@
         </div>
 
         <div class="feedback-guide">
-            <h4 style="margin-top:0; color: var(--oxford-blue);">📝 A2 Self-Check:</h4>
+            <h4 style="margin-top:0; color: var(--oxford-blue);">📝 A2 Comparatives Self-Check:</h4>
             <ul style="margin-bottom:0;">
-                <li>Did you use <strong>comparative adjectives</strong> ending in <em>-er + than</em> or <em>more + adj + than</em>?</li>
-                <li>Did you use <strong>superlative adjectives</strong> with <em>the -est</em> or <em>the most + adj</em>?</li>
-                <li>Did you check irregulars (e.g., <em>good &rarr; better &rarr; the best</em>)?</li>
+                <li>Did you use short adjectives ending in <strong>-er + than</strong> (e.g., <em>faster than, taller than</em>)?</li>
+                <li>Did you use long adjectives with <strong>more + adjective + than</strong> (e.g., <em>more exciting than</em>)?</li>
+                <li>Did you check irregular comparatives (e.g., <em>good &rarr; better than</em>)?</li>
             </ul>
         </div>
 
-        <p><strong>Task 1 (Comparing <span id="revSport1">...</span> vs <span id="revSport2">...</span>):</strong></p>
+        <p><strong>Your Writing (Comparing <span id="revSport1">...</span> vs <span id="revSport2">...</span>):</strong></p>
         <div class="review-text" id="revTask1"></div>
-
-        <p><strong>Task 2 (Sports Superlatives):</strong></p>
-        <div class="review-text" id="revTask2"></div>
 
         <div class="action-buttons">
             <button class="btn-edit" onclick="goBackAndEdit()">✏️ Edit</button>
@@ -277,6 +271,7 @@
         </div>
     </div>
 
+    <!-- PANTALLA FINAL -->
     <div class="card" id="finalMessage" style="text-align: center;">
         <div style="font-size: 5rem; color: var(--success);">✔</div>
         <h1 style="color: var(--oxford-blue);">EXCELLENT WORK!</h1>
@@ -288,7 +283,7 @@
 <script>
     const availableSports = ["Football", "Basketball", "Tennis", "Swimming", "Running", "Cycling", "Volleyball"];
 
-    // Carga inicial de deportes en los selectores
+    // Cargar deportes en los dropdowns al abrir la página
     window.addEventListener('DOMContentLoaded', () => {
         const s1 = document.getElementById('sport1');
         const s2 = document.getElementById('sport2');
@@ -304,18 +299,18 @@
         const txtArea = document.getElementById('textTask1');
         
         if (s1 && s2) {
-            txtArea.placeholder = `Example: In my opinion, ${s1.toLowerCase()} is faster than ${s2.toLowerCase()}. ${s1} is more exciting than ${s2} because...`;
+            txtArea.placeholder = `Example: In my opinion, ${s1.toLowerCase()} is faster than ${s2.toLowerCase()}. ${s1} players are...`;
         } else {
-            txtArea.placeholder = "Select two sports above to start writing your comparison...";
+            txtArea.placeholder = "Select two sports above to start writing...";
         }
     }
 
-    function updateLiveCount(textId, counterId) {
-        const text = document.getElementById(textId).value.trim();
-        const counter = document.getElementById(counterId);
+    function updateLiveCount() {
+        const text = document.getElementById('textTask1').value.trim();
+        const counter = document.getElementById('liveTask1');
         const words = text === "" ? 0 : text.split(/\s+/).length;
-        counter.textContent = `Words: ${words} / 20`;
-        if(words >= 20) { counter.classList.add('goal-met'); } 
+        counter.textContent = `Words: ${words} / 25`;
+        if(words >= 25) { counter.classList.add('goal-met'); } 
         else { counter.classList.remove('goal-met'); }
     }
 
@@ -345,22 +340,20 @@
         const sport1 = document.getElementById('sport1').value;
         const sport2 = document.getElementById('sport2').value;
         const textTask1 = document.getElementById('textTask1').value.trim();
-        const textTask2 = document.getElementById('textTask2').value.trim();
         
         const wordsTask1 = textTask1 === "" ? 0 : textTask1.split(/\s+/).length;
-        const wordsTask2 = textTask2 === "" ? 0 : textTask2.split(/\s+/).length;
 
         if(!name) {
             return alert("Please select your class and name!");
         }
         if(!sport1 || !sport2) {
-            return alert("Please select two sports to compare in Task 1!");
+            return alert("Please select two sports to compare!");
         }
         if(sport1 === sport2) {
             return alert("Please select two DIFFERENT sports to compare!");
         }
-        if(wordsTask1 < 20 || wordsTask2 < 20) {
-            return alert("Your texts are too short (minimum 20 words each). Please review!");
+        if(wordsTask1 < 25) {
+            return alert("Your text is too short (minimum 25 words). Please review!");
         }
 
         document.getElementById('revName').textContent = name;
@@ -368,7 +361,6 @@
         document.getElementById('revSport1').textContent = sport1;
         document.getElementById('revSport2').textContent = sport2;
         document.getElementById('revTask1').textContent = textTask1;
-        document.getElementById('revTask2').textContent = textTask2;
 
         document.getElementById('writingScreen').style.display = 'none';
         document.getElementById('reviewScreen').style.display = 'block';
@@ -386,12 +378,11 @@
         const sport1 = document.getElementById('sport1').value;
         const sport2 = document.getElementById('sport2').value;
         const textTask1 = document.getElementById('textTask1').value;
-        const textTask2 = document.getElementById('textTask2').value;
 
         const sanitizedName = sName.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ /g, "_");
         const filename = `WRITING4_SPORTS_${sClass}_${sanitizedName}.txt`;
         
-        const content = `STUDENT: ${sName}\nCLASS: ${sClass}\nCOMPARED SPORTS: ${sport1} vs ${sport2}\n\n[TASK 1 - COMPARATIVES]:\n${textTask1}\n\n[TASK 2 - SUPERLATIVES]:\n${textTask2}`;
+        const content = `STUDENT: ${sName}\nCLASS: ${sClass}\nCOMPARED SPORTS: ${sport1} vs ${sport2}\n\n[WRITING TASK - COMPARATIVES]:\n${textTask1}`;
 
         const blob = new Blob(["\ufeff" + content], { type: "text/plain;charset=utf-8" });
         const link = document.createElement("a");
