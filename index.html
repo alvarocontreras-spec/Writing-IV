@@ -49,6 +49,24 @@
         select {
             flex: 1; padding: 12px; border-radius: 10px;
             border: 2px solid #e2e8f0; font-size: 1rem; outline: none;
+            background-color: white;
+        }
+
+        /* Selector de deportes para Tarea 1 */
+        .sports-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            background: #ffffff;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .sports-selector span {
+            font-weight: bold;
+            color: var(--oxford-gold);
         }
 
         /* Word Bank */
@@ -78,7 +96,7 @@
         }
 
         .image-container img {
-            width: 100%; height: 350px; object-fit: cover;
+            width: 100%; height: 260px; object-fit: cover;
             border-radius: 12px; border: 4px solid var(--oxford-gold);
             margin-bottom: 10px;
             background-color: #eee;
@@ -139,6 +157,7 @@
         @media (max-width: 750px) {
             .task-section { grid-template-columns: 1fr; }
             .student-inputs { flex-direction: column; }
+            .sports-selector { flex-direction: column; }
             .action-buttons button { width: 100%; margin-right: 0; margin-top: 5px; }
         }
     </style>
@@ -198,15 +217,28 @@
         <div class="task-section">
             <div class="task-card">
                 <h3 style="text-align: center; color: var(--oxford-blue);">Task 1: Compare Two Sports</h3>
-                <div class="image-container">
-                    <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?q=80&w=800&auto=format&fit=crop" alt="Basketball vs Tennis comparison">
+                
+                <!-- Selector de dos deportes -->
+                <div class="sports-selector">
+                    <select id="sport1" onchange="updatePlaceholder()">
+                        <option value="">-- Select Sport 1 --</option>
+                    </select>
+                    <span>VS</span>
+                    <select id="sport2" onchange="updatePlaceholder()">
+                        <option value="">-- Select Sport 2 --</option>
+                    </select>
                 </div>
-                <textarea id="textTask1" oninput="updateLiveCount('textTask1', 'liveTask1')" placeholder="Example: In my opinion, basketball is faster than tennis. Basketball players are taller than tennis players, but tennis is..."></textarea>
+
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?q=80&w=800&auto=format&fit=crop" alt="Sports comparison">
+                </div>
+                <textarea id="textTask1" oninput="updateLiveCount('textTask1', 'liveTask1')" placeholder="First, select two sports above..."></textarea>
                 <div id="liveTask1" class="live-counter">Words: 0 / 20</div>
             </div>
 
             <div class="task-card">
                 <h3 style="text-align: center; color: var(--oxford-blue);">Task 2: Sports Superlatives</h3>
+                <div style="height: 52px;"></div> <!-- Espaciador para alinear con el selector de la Tarea 1 -->
                 <div class="image-container">
                     <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?q=80&w=800&auto=format&fit=crop" alt="Sports Champions Podium">
                 </div>
@@ -233,7 +265,7 @@
             </ul>
         </div>
 
-        <p><strong>Task 1 (Comparing Sports):</strong></p>
+        <p><strong>Task 1 (Comparing <span id="revSport1">...</span> vs <span id="revSport2">...</span>):</strong></p>
         <div class="review-text" id="revTask1"></div>
 
         <p><strong>Task 2 (Sports Superlatives):</strong></p>
@@ -254,6 +286,30 @@
 </div>
 
 <script>
+    const availableSports = ["Football", "Basketball", "Tennis", "Swimming", "Running", "Cycling", "Volleyball"];
+
+    // Carga inicial de deportes en los selectores
+    window.addEventListener('DOMContentLoaded', () => {
+        const s1 = document.getElementById('sport1');
+        const s2 = document.getElementById('sport2');
+        availableSports.forEach(sport => {
+            s1.innerHTML += `<option value="${sport}">${sport}</option>`;
+            s2.innerHTML += `<option value="${sport}">${sport}</option>`;
+        });
+    });
+
+    function updatePlaceholder() {
+        const s1 = document.getElementById('sport1').value;
+        const s2 = document.getElementById('sport2').value;
+        const txtArea = document.getElementById('textTask1');
+        
+        if (s1 && s2) {
+            txtArea.placeholder = `Example: In my opinion, ${s1.toLowerCase()} is faster than ${s2.toLowerCase()}. ${s1} is more exciting than ${s2} because...`;
+        } else {
+            txtArea.placeholder = "Select two sports above to start writing your comparison...";
+        }
+    }
+
     function updateLiveCount(textId, counterId) {
         const text = document.getElementById(textId).value.trim();
         const counter = document.getElementById(counterId);
@@ -286,19 +342,34 @@
 
     function showReview() {
         const name = document.getElementById('sName').value;
+        const sport1 = document.getElementById('sport1').value;
+        const sport2 = document.getElementById('sport2').value;
         const textTask1 = document.getElementById('textTask1').value.trim();
         const textTask2 = document.getElementById('textTask2').value.trim();
         
         const wordsTask1 = textTask1 === "" ? 0 : textTask1.split(/\s+/).length;
         const wordsTask2 = textTask2 === "" ? 0 : textTask2.split(/\s+/).length;
 
-        if(!name || wordsTask1 < 20 || wordsTask2 < 20) {
-            return alert("Your texts are too short (minimum 20 words each) or student name is missing. Please review!");
+        if(!name) {
+            return alert("Please select your class and name!");
         }
+        if(!sport1 || !sport2) {
+            return alert("Please select two sports to compare in Task 1!");
+        }
+        if(sport1 === sport2) {
+            return alert("Please select two DIFFERENT sports to compare!");
+        }
+        if(wordsTask1 < 20 || wordsTask2 < 20) {
+            return alert("Your texts are too short (minimum 20 words each). Please review!");
+        }
+
         document.getElementById('revName').textContent = name;
         document.getElementById('revClass').textContent = document.getElementById('sClass').value;
+        document.getElementById('revSport1').textContent = sport1;
+        document.getElementById('revSport2').textContent = sport2;
         document.getElementById('revTask1').textContent = textTask1;
         document.getElementById('revTask2').textContent = textTask2;
+
         document.getElementById('writingScreen').style.display = 'none';
         document.getElementById('reviewScreen').style.display = 'block';
         window.scrollTo(0,0);
@@ -312,17 +383,15 @@
     function downloadBackup() {
         const sClass = document.getElementById('sClass').value;
         const sName = document.getElementById('sName').value;
+        const sport1 = document.getElementById('sport1').value;
+        const sport2 = document.getElementById('sport2').value;
         const textTask1 = document.getElementById('textTask1').value;
         const textTask2 = document.getElementById('textTask2').value;
-
-        if (!sClass || !sName) {
-            return alert("Please select your class and name before downloading.");
-        }
 
         const sanitizedName = sName.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ /g, "_");
         const filename = `WRITING4_SPORTS_${sClass}_${sanitizedName}.txt`;
         
-        const content = `STUDENT: ${sName}\nCLASS: ${sClass}\n\n[TASK 1 - COMPARATIVES]:\n${textTask1}\n\n[TASK 2 - SUPERLATIVES]:\n${textTask2}`;
+        const content = `STUDENT: ${sName}\nCLASS: ${sClass}\nCOMPARED SPORTS: ${sport1} vs ${sport2}\n\n[TASK 1 - COMPARATIVES]:\n${textTask1}\n\n[TASK 2 - SUPERLATIVES]:\n${textTask2}`;
 
         const blob = new Blob(["\ufeff" + content], { type: "text/plain;charset=utf-8" });
         const link = document.createElement("a");
@@ -334,7 +403,6 @@
         link.click();
         document.body.removeChild(link);
 
-        // Muestra la pantalla final tras descargar
         document.getElementById('reviewScreen').style.display = 'none';
         document.getElementById('finalMessage').style.display = 'block';
     }
